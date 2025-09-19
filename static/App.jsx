@@ -1,0 +1,452 @@
+const { useState, useEffect, useRef } = React;
+
+const App = () => {
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [period, setPeriod] = useState("30d");
+  const [chartLoaded, setChartLoaded] = useState(false);
+
+  const chartRef = useRef(null);
+  const chartInstance = useRef(null);
+  const gaugeRef = useRef(null);
+  const gaugeInstance = useRef(null);
+
+  const filterDataByPeriod = (data, period) => {
+    const now = new Date();
+    let startDate;
+    if (period === "7d") {
+      startDate = new Date(now.setDate(now.getDate() - 7));
+    } else if (period === "30d") {
+      startDate = new Date(now.setDate(now.getDate() - 30));
+    } else if (period === "ytd") {
+      startDate = new Date(now.getFullYear(), 0, 1);
+    }
+    return data.filter((item) => new Date(item.timestamp) >= startDate);
+  };
+
+  useEffect(() => {
+    if (typeof Chart === "undefined") {
+      const script = document.createElement("script");
+      script.src =
+        "https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js";
+      script.onload = () => setChartLoaded(true);
+      document.body.appendChild(script);
+    } else {
+      setChartLoaded(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get("/api/altcoin-season");
+        if (response.data.error) {
+          throw new Error(response.data.error);
+        }
+        setData(response.data);
+        setError(null);
+      } catch (err) {
+        setError(`Failed to load data: ${err.message}`);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    if (data.length > 0 && chartRef.current && chartLoaded) {
+      if (chartInstance.current) {
+        chartInstance.current.destroy();
+      }
+
+      const filteredData = filterDataByPeriod(data, period);
+      const ctx = chartRef.current.getContext("2d");
+
+      chartInstance.current = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: filteredData.map((item) =>
+            new Date(item.timestamp).toLocaleDateString()
+          ),
+          datasets: [
+            {
+              label: "Altcoin Season Index",
+              data: filteredData.map((item) => item.altcoin_index),
+              borderColor: "#3b82f6",
+              backgroundColor: "rgba(59, 130, 246, 0.2)",
+              fill: true,
+              tension: 0.4,
+              pointRadius: 3,
+              pointHoverRadius: 6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: "#e5e7eb" },
+              ticks: { color: "#4b5563" },
+            },
+            x: {
+              grid: { color: "#e5e7eb" },
+              ticks: {
+                color: "#4b5563",
+                callback: function (value, index) {
+                  if (
+                    index % Math.ceil(filteredData.length / 10) === 0 ||
+                    index === filteredData.length - 1
+                  ) {
+                    const date = new Date(filteredData[value].timestamp);
+                    return `${date.getDate()} ${date.toLocaleString("default", {
+                      month: "long",
+                    })} ${date.getFullYear()}`;
+                  }
+                  return null;
+                },
+                maxRotation: 0,
+                minRotation: 0,
+              },
+            },
+          },
+          plugins: {
+            legend: { labels: { color: "#4b5563" } },
+            tooltip: {
+              backgroundColor: "#1f2937",
+              titleColor: "#f3f4f6",
+              bodyColor: "#f3f4f6",
+            },
+          },
+        },
+      });
+    }
+  }, [data, period, chartLoaded]);
+
+  useEffect(() => {
+    if (data.length > 0 && gaugeRef.current && typeof echarts !== 'undefined') {
+      if (gaugeInstance.current) {
+        gaugeInstance.current.dispose();
+      }
+
+      const currentIndex = data[data.length - 1]?.altcoin_index || 0;
+      const normalizedValue = currentIndex / 100; 
+
+      gaugeInstance.current = echarts.init(gaugeRef.current, 'light');
+      
+      const option = {
+        series: [
+          {
+            type: 'gauge',
+            startAngle: 180,
+            endAngle: 0,
+            center: ['50%', '75%'],
+            radius: '90%',
+            min: 0,
+            max: 1,
+            splitNumber: 8,
+            axisLine: {
+              lineStyle: {
+                width: 6,
+                color: [
+                  [0.25, '#FF6E76'],
+                  [0.5, '#FDDD60'],
+                  [0.75, '#58D9F9'],
+                  [1, '#7CFFB2']
+                ]
+              }
+            },
+            pointer: {
+              icon: 'path://M12.8,0.7l12,40.1H0.7L12.8,0.7z',
+              length: '12%',
+              width: 20,
+              offsetCenter: [0, '-60%'],
+              itemStyle: {
+                color: 'auto'
+              }
+            },
+            axisTick: {
+              length: 12,
+              lineStyle: {
+                color: 'auto',
+                width: 2
+              }
+            },
+            splitLine: {
+              length: 20,
+              lineStyle: {
+                color: 'auto',
+                width: 5
+              }
+            },
+            axisLabel: {
+              color: '#464646',
+              fontSize: 16,
+              distance: -60,
+              rotate: 'tangential',
+              formatter: function (value) {
+                if (value === 0.875) {
+                  return 'Strong Alt Season';
+                } else if (value === 0.625) {
+                  return 'Alt Season';
+                } else if (value === 0.375) {
+                  return 'Bitcoin Season';
+                } else if (value === 0.125) {
+                  return 'Strong BTC';
+                }
+                return '';
+              }
+            },
+            title: {
+              offsetCenter: [0, '-10%'],
+              fontSize: 18,
+              color: '#464646'
+            },
+            detail: {
+              fontSize: 30,
+              offsetCenter: [0, '-35%'],
+              valueAnimation: true,
+              formatter: function (value) {
+                return Math.round(value * 100) + '';
+              },
+              color: 'inherit'
+            },
+            data: [
+              {
+                value: normalizedValue,
+                name: 'Altcoin Season Index'
+              }
+            ]
+          }
+        ]
+      };
+
+      gaugeInstance.current.setOption(option);
+
+      const handleResize = () => {
+        if (gaugeInstance.current) {
+          gaugeInstance.current.resize();
+        }
+      };
+      window.addEventListener('resize', handleResize);
+
+      return () => {
+        window.removeEventListener('resize', handleResize);
+      };
+    }
+  }, [data]);
+
+  if (loading)
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-300">
+        <div className="text-center text-gray-900">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-gray-900 mx-auto mb-4"></div>
+          <div className="text-2xl font-semibold">
+            Loading Altcoin Season Data...
+          </div>
+        </div>
+      </div>
+    );
+
+  if (error)
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-red-50">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-red-700 mb-4">Error</h2>
+          <p className="text-red-600">{error}</p>
+        </div>
+      </div>
+    );
+
+  const currentIndex = data.length > 0 ? data[data.length - 1]?.altcoin_index || 0 : 0;
+
+  return (
+    <div className="min-h-screen bg-gray-100 text-gray-900">
+      <div className="py-12 text-center bg-gradient-to-br from-gray-200 to-gray-300">
+        <h1 className="text-3xl font-bold mb-4 text-gray-900">
+          Altcoin Season Index
+        </h1>
+        <p className="text-lg text-gray-900">
+          Track Cryptocurrency Market Sentiment with Timescrypto
+        </p>
+        <div className="mt-4">
+          <span className="text-2xl font-bold text-blue-600">
+            Current Index: {currentIndex.toFixed(1)}
+          </span>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 py-8">
+        <div className="bg-white rounded-xl shadow-lg p-8 mb-8 text-center">
+          <h2 className="text-2xl font-semibold mb-6 text-gray-900">
+            Current Market Status
+          </h2>
+          <div className="gauge-container">
+            <div ref={gaugeRef} style={{ width: '100%', height: '100%' }}></div>
+          </div>
+          <div className="mt-4 text-sm text-gray-600">
+            <p>
+              <strong>0-25:</strong> Strong Bitcoin Season | 
+              <strong> 25-50:</strong> Bitcoin Season | 
+              <strong> 50-75:</strong> Altcoin Season | 
+              <strong> 75-100:</strong> Strong Altcoin Season
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+          <div className="flex justify-end mb-4">
+            <div className="inline-flex rounded-md shadow-sm">
+              {["7d", "30d", "ytd"].map((p, i) => (
+                <button
+                  key={p}
+                  onClick={() => setPeriod(p)}
+                  className={`px-4 py-2 text-sm font-medium border ${
+                    period === p
+                      ? "bg-gray-600 text-white"
+                      : "bg-white text-gray-700"
+                  } border-gray-300 ${
+                    i === 0
+                      ? "rounded-l-lg"
+                      : i === 2
+                      ? "rounded-r-lg"
+                      : ""
+                  } hover:bg-gray-500 hover:text-white transition-colors duration-200`}
+                >
+                  {p === "7d" ? "7 Days" : p === "30d" ? "30 Days" : "YTD"}
+                </button>
+              ))}
+            </div>
+          </div>
+          <h2 className="text-2xl font-semibold mb-4 text-gray-900">
+            Historical Trend
+          </h2>
+          <div style={{ height: "400px" }}>
+            <canvas ref={chartRef} className="w-full h-full"></canvas>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+          <div className="p-6">
+            <h2 className="text-2xl font-semibold mb-4 text-gray-900">
+              Recent Data
+            </h2>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="min-w-full">
+              <thead className="bg-gray-50">
+                <tr>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                    Date
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                    Index
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="bg-white divide-y divide-gray-200">
+                {filterDataByPeriod(data, period)
+                  .slice(-10)
+                  .reverse()
+                  .map((item, index) => (
+                    <tr key={index}>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                        {new Date(item.timestamp).toLocaleDateString()}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-700">
+                        {item.altcoin_index.toFixed(1)}
+                      </td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-xl shadow-lg p-8">
+          <h2 className="text-2xl font-semibold mb-6 text-gray-900">About</h2>
+          <p className="text-lg text-gray-700 mb-4">
+            The Altcoin Season Index serves as an analytical tool to monitor the
+            vigor of altcoins, digital currencies beyond Bitcoin, in the crypto
+            ecosystem. It empowers users with insights into market shifts,
+            highlighting when altcoins may gain traction over Bitcoin, thus
+            supporting informed financial strategies.
+          </p>
+          <h3 className="text-xl font-semibold mb-4 text-gray-900">
+            What Defines an Altcoin Season?
+          </h3>
+          <p className="text-lg text-gray-700 mb-4">
+            An Altcoin Season emerges when alternative cryptocurrencies,
+            including Ethereum, Polkadot, or Binance Coin, outpace Bitcoin in
+            growth. This phase often reflects heightened investor enthusiasm,
+            spurred by technological advancements or changing market
+            preferences.
+          </p>
+          <h3 className="text-xl font-semibold mb-4 text-gray-900">
+            How the Index is Formulated
+          </h3>
+          <p className="text-lg text-gray-700 mb-4">
+            The index is built on a blend of essential indicators:
+          </p>
+          <ul className="list-disc list-inside mb-4 text-lg text-gray-700">
+            <li>
+              <strong>Comparative Strength:</strong> It assesses how altcoins
+              perform against Bitcoin, with stronger altcoin results hinting at
+              an emerging season.
+            </li>
+            <li>
+              <strong>Market Share Trends:</strong> A reduction in Bitcoin's
+              market dominance often indicates a shift toward altcoin
+              investment, signaling a seasonal change.
+            </li>
+            <li>
+              <strong>Market Dynamics:</strong> Increased trading activity and
+              price swings in altcoins, especially during Bitcoin's stability,
+              are key signs of momentum.
+            </li>
+            <li>
+              <strong>Public Interest:</strong> Growing buzz on social channels
+              or media can elevate altcoin profiles, influencing their market
+              performance as a secondary factor.
+            </li>
+          </ul>
+          <h3 className="text-xl font-semibold mb-4 text-gray-900">
+            Leveraging the Index
+          </h3>
+          <ul className="list-disc list-inside mb-4 text-lg text-gray-700">
+            <li>
+              <strong>Detect Market Phases:</strong> The index aids in
+              recognizing whether the market leans toward Bitcoin or altcoins,
+              facilitating timely investment moves.
+            </li>
+            <li>
+              <strong>Broaden Investments:</strong> During altcoin seasons,
+              diversifying into various cryptocurrencies can optimize returns
+              when Bitcoin lags.
+            </li>
+            <li>
+              <strong>Manage Risks:</strong> With altcoins exhibiting higher
+              volatility, prudent risk controls are essential for navigating
+              these periods.
+            </li>
+          </ul>
+          <h3 className="text-xl font-semibold mb-4 text-gray-900">
+            Historical Insights
+          </h3>
+          <p className="text-lg text-gray-700 mb-4">
+            Altcoin seasons typically align with Bitcoin's flat or declining
+            phases. For instance, the 2021 market surge saw altcoins thrive as
+            Bitcoin consolidated, though bear markets often reverse this trend,
+            favoring Bitcoin stability.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
