@@ -1,0 +1,455 @@
+2025-10-06 16:35:26,654 - WARNING -  * Debugger is active!
+2025-10-06 16:35:26,680 - INFO -  * Debugger PIN: 986-301-509
+2025-10-06 16:35:30,803 - INFO -  * Detected change in 'D:\\Altcoin-Season-Index\\app.py', reloading
+2025-10-06 16:35:31,269 - WARNING -  * Debugger is active!
+2025-10-06 16:35:31,276 - INFO -  * Debugger PIN: 986-301-509
+2025-10-06 16:35:33,462 - INFO - 127.0.0.1 - - [06/Oct/2025 16:35:33] "[36mGET / HTTP/1.1[0m" 304 -
+2025-10-06 16:35:33,549 - INFO - 127.0.0.1 - - [06/Oct/2025 16:35:33] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2025-10-06 16:35:34,590 - INFO - 127.0.0.1 - - [06/Oct/2025 16:35:34] "[36mGET /static/App.jsx HTTP/1.1[0m" 304 -
+2025-10-06 16:35:34,590 - INFO - 127.0.0.1 - - [06/Oct/2025 16:35:34] "[36mGET /static/TopPerformersChart.jsx HTTP/1.1[0m" 304 -
+2025-10-06 16:35:34,592 - INFO - 127.0.0.1 - - [06/Oct/2025 16:35:34] "[36mGET / HTTP/1.1[0m" 304 -
+2025-10-06 16:35:35,189 - INFO - Fetching altcoin season data from CoinGlass...
+2025-10-06 16:35:35,197 - DEBUG - Starting new HTTPS connection (1): open-api-v4.coinglass.com:443
+2025-10-06 16:35:35,960 - DEBUG - https://open-api-v4.coinglass.com:443 "GET /api/index/altcoin-season HTTP/1.1" 200 None
+2025-10-06 16:35:36,166 - INFO - Altcoin season data fetched successfully
+2025-10-06 16:35:36,182 - INFO - 127.0.0.1 - - [06/Oct/2025 16:35:36] "GET /api/altcoin-season HTTP/1.1" 200 -
+2025-10-06 16:35:36,847 - INFO - Checking cache for top performers...
+2025-10-06 16:35:36,848 - INFO - Fetching top 50 coins from CoinGecko...
+2025-10-06 16:35:36,851 - DEBUG - Starting new HTTPS connection (1): api.coingecko.com:443
+2025-10-06 16:35:37,814 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/markets?order=market_cap_desc&per_page=50&page=1&sparkline=false&vs_currency=usd HTTP/1.1" 200 None
+2025-10-06 16:35:37,816 - INFO - Retrieved 50 coins
+2025-10-06 16:35:37,816 - DEBUG - Skipping BTC
+2025-10-06 16:35:37,816 - DEBUG - Fetching 90-day data for Ethereum (ETH)...
+2025-10-06 16:35:37,844 - INFO - 127.0.0.1 - - [06/Oct/2025 16:35:37] "[36mGET /static/favicon.ico HTTP/1.1[0m" 304 -
+2025-10-06 16:35:38,111 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/ethereum/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:35:38,112 - DEBUG - ETH: 75.44%
+2025-10-06 16:35:39,613 - DEBUG - Fetching 90-day data for XRP (XRP)...
+2025-10-06 16:35:39,896 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/ripple/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:35:40,048 - DEBUG - XRP: 30.07%
+2025-10-06 16:35:41,549 - DEBUG - Skipping USDT
+2025-10-06 16:35:41,549 - DEBUG - Fetching 90-day data for BNB (BNB)...
+2025-10-06 16:35:41,828 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/binancecoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:35:41,832 - DEBUG - BNB: 87.29%
+2025-10-06 16:35:43,333 - DEBUG - Fetching 90-day data for Solana (SOL)...
+2025-10-06 16:35:43,611 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/solana/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:35:43,616 - DEBUG - SOL: 54.27%
+2025-10-06 16:35:45,117 - DEBUG - Skipping USDC
+2025-10-06 16:35:45,117 - DEBUG - Fetching 90-day data for Dogecoin (DOGE)...
+2025-10-06 16:35:45,242 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/dogecoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:35:45,243 - DEBUG - Incremented Retry for (url='/api/v3/coins/dogecoin/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:36:45,244 - DEBUG - Retry: /api/v3/coins/dogecoin/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:36:45,520 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/dogecoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:36:45,523 - DEBUG - DOGE: 52.44%
+2025-10-06 16:36:47,024 - DEBUG - Fetching 90-day data for Lido Staked Ether (STETH)...
+2025-10-06 16:36:47,327 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/staked-ether/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:36:47,328 - DEBUG - STETH: 75.39%
+2025-10-06 16:36:48,828 - DEBUG - Fetching 90-day data for TRON (TRX)...
+2025-10-06 16:36:49,121 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/tron/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:36:49,124 - DEBUG - TRX: 19.39%
+2025-10-06 16:36:50,625 - DEBUG - Fetching 90-day data for Cardano (ADA)...
+2025-10-06 16:36:50,905 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/cardano/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:36:50,906 - DEBUG - ADA: 45.39%
+2025-10-06 16:36:52,408 - DEBUG - Fetching 90-day data for Wrapped stETH (WSTETH)...
+2025-10-06 16:36:52,744 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/wrapped-steth/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:36:52,748 - DEBUG - WSTETH: 76.45%
+2025-10-06 16:36:54,249 - DEBUG - Fetching 90-day data for Wrapped Beacon ETH (WBETH)...
+2025-10-06 16:36:54,375 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/wrapped-beacon-eth/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:36:54,375 - DEBUG - Incremented Retry for (url='/api/v3/coins/wrapped-beacon-eth/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:37:54,376 - DEBUG - Retry: /api/v3/coins/wrapped-beacon-eth/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:37:54,745 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/wrapped-beacon-eth/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:37:54,745 - DEBUG - WBETH: 76.21%
+2025-10-06 16:37:56,247 - DEBUG - Fetching 90-day data for Wrapped Bitcoin (WBTC)...
+2025-10-06 16:37:56,550 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/wrapped-bitcoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:37:56,552 - DEBUG - WBTC: 14.47%
+2025-10-06 16:37:58,054 - DEBUG - Fetching 90-day data for Chainlink (LINK)...
+2025-10-06 16:37:58,347 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/chainlink/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:37:58,349 - DEBUG - LINK: 59.61%
+2025-10-06 16:37:59,851 - DEBUG - Fetching 90-day data for Ethena USDe (USDE)...
+2025-10-06 16:38:00,355 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/ethena-usde/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:38:00,359 - DEBUG - USDE: -0.08%
+2025-10-06 16:38:01,861 - DEBUG - Fetching 90-day data for Hyperliquid (HYPE)...
+2025-10-06 16:38:02,145 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/hyperliquid/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:38:02,147 - DEBUG - HYPE: 25.75%
+2025-10-06 16:38:03,648 - DEBUG - Fetching 90-day data for Sui (SUI)...
+2025-10-06 16:38:03,955 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/sui/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:38:03,956 - DEBUG - SUI: 25.25%
+2025-10-06 16:38:05,457 - DEBUG - Fetching 90-day data for Stellar (XLM)...
+2025-10-06 16:38:05,580 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/stellar/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:38:05,581 - DEBUG - Incremented Retry for (url='/api/v3/coins/stellar/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:39:05,582 - DEBUG - Retry: /api/v3/coins/stellar/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:39:05,893 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/stellar/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:39:05,896 - DEBUG - XLM: 56.48%
+2025-10-06 16:39:07,397 - DEBUG - Fetching 90-day data for Avalanche (AVAX)...
+2025-10-06 16:39:07,713 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/avalanche-2/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:39:07,817 - DEBUG - AVAX: 66.77%
+2025-10-06 16:39:09,318 - DEBUG - Fetching 90-day data for Figure Heloc (FIGR_HELOC)...
+2025-10-06 16:39:09,443 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/figure-heloc/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:39:09,443 - DEBUG - Incremented Retry for (url='/api/v3/coins/figure-heloc/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:39:39,609 - INFO - 127.0.0.1 - - [06/Oct/2025 16:39:39] "[36mGET / HTTP/1.1[0m" 304 -
+2025-10-06 16:39:39,688 - INFO - 127.0.0.1 - - [06/Oct/2025 16:39:39] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2025-10-06 16:39:41,103 - INFO - 127.0.0.1 - - [06/Oct/2025 16:39:41] "[36mGET /static/App.jsx HTTP/1.1[0m" 304 -
+2025-10-06 16:39:41,105 - INFO - 127.0.0.1 - - [06/Oct/2025 16:39:41] "[36mGET / HTTP/1.1[0m" 304 -
+2025-10-06 16:39:41,106 - INFO - 127.0.0.1 - - [06/Oct/2025 16:39:41] "GET /static/TopPerformersChart.jsx HTTP/1.1" 200 -
+2025-10-06 16:39:41,692 - INFO - Fetching altcoin season data from CoinGlass...
+2025-10-06 16:39:41,695 - DEBUG - Starting new HTTPS connection (1): open-api-v4.coinglass.com:443
+2025-10-06 16:39:42,528 - DEBUG - https://open-api-v4.coinglass.com:443 "GET /api/index/altcoin-season HTTP/1.1" 200 None
+2025-10-06 16:39:42,689 - INFO - Altcoin season data fetched successfully
+2025-10-06 16:39:42,713 - INFO - 127.0.0.1 - - [06/Oct/2025 16:39:42] "GET /api/altcoin-season HTTP/1.1" 200 -
+2025-10-06 16:39:43,607 - INFO - Checking cache for top performers...
+2025-10-06 16:39:43,609 - INFO - Fetching top 50 coins from CoinGecko...
+2025-10-06 16:39:43,742 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/markets?order=market_cap_desc&per_page=50&page=1&sparkline=false&vs_currency=usd HTTP/1.1" 429 187
+2025-10-06 16:39:43,743 - DEBUG - Incremented Retry for (url='/api/v3/coins/markets?order=market_cap_desc&per_page=50&page=1&sparkline=false&vs_currency=usd'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:39:44,103 - INFO - 127.0.0.1 - - [06/Oct/2025 16:39:44] "[36mGET /static/favicon.ico HTTP/1.1[0m" 304 -
+2025-10-06 16:40:09,445 - DEBUG - Retry: /api/v3/coins/figure-heloc/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:40:09,744 - DEBUG - Retry: /api/v3/coins/markets?order=market_cap_desc&per_page=50&page=1&sparkline=false&vs_currency=usd
+2025-10-06 16:40:09,744 - DEBUG - Starting new HTTPS connection (2): api.coingecko.com:443
+2025-10-06 16:40:09,751 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/figure-heloc/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:40:09,753 - DEBUG - FIGR_HELOC: 0.37%
+2025-10-06 16:40:10,569 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/markets?order=market_cap_desc&per_page=50&page=1&sparkline=false&vs_currency=usd HTTP/1.1" 200 None
+2025-10-06 16:40:10,572 - INFO - Retrieved 50 coins
+2025-10-06 16:40:10,572 - DEBUG - Skipping BTC
+2025-10-06 16:40:10,572 - DEBUG - Fetching 90-day data for Ethereum (ETH)...
+2025-10-06 16:40:10,860 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/ethereum/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:40:10,861 - DEBUG - ETH: 75.13%
+2025-10-06 16:40:11,254 - DEBUG - Fetching 90-day data for Wrapped eETH (WEETH)...
+2025-10-06 16:40:11,655 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/wrapped-eeth/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:40:11,656 - DEBUG - WEETH: 76.21%
+2025-10-06 16:40:12,362 - DEBUG - Fetching 90-day data for XRP (XRP)...
+2025-10-06 16:40:12,506 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/ripple/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:40:12,506 - DEBUG - Incremented Retry for (url='/api/v3/coins/ripple/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:40:13,157 - DEBUG - Fetching 90-day data for Bitcoin Cash (BCH)...
+2025-10-06 16:40:13,287 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/bitcoin-cash/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:40:13,287 - DEBUG - Incremented Retry for (url='/api/v3/coins/bitcoin-cash/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:41:12,288 - DEBUG - Retry: /api/v3/coins/bitcoin-cash/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:41:12,508 - DEBUG - Retry: /api/v3/coins/ripple/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:41:12,605 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/bitcoin-cash/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:41:12,606 - DEBUG - BCH: 19.64%
+2025-10-06 16:41:13,096 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/ripple/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:41:13,096 - DEBUG - XRP: 29.97%
+2025-10-06 16:41:14,107 - DEBUG - Fetching 90-day data for WETH (WETH)...
+2025-10-06 16:41:14,414 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/weth/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:41:14,419 - DEBUG - WETH: 75.13%
+2025-10-06 16:41:14,597 - DEBUG - Skipping USDT
+2025-10-06 16:41:14,597 - DEBUG - Fetching 90-day data for BNB (BNB)...
+2025-10-06 16:41:14,731 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/binancecoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:41:14,731 - DEBUG - Incremented Retry for (url='/api/v3/coins/binancecoin/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:41:15,920 - DEBUG - Fetching 90-day data for Hedera (HBAR)...
+2025-10-06 16:41:16,053 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/hedera-hashgraph/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:41:16,054 - DEBUG - Incremented Retry for (url='/api/v3/coins/hedera-hashgraph/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:42:14,732 - DEBUG - Retry: /api/v3/coins/binancecoin/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:42:15,027 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/binancecoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:42:15,033 - DEBUG - BNB: 86.91%
+2025-10-06 16:42:15,055 - DEBUG - Retry: /api/v3/coins/hedera-hashgraph/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:42:15,355 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/hedera-hashgraph/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:42:15,358 - DEBUG - HBAR: 39.35%
+2025-10-06 16:42:16,534 - DEBUG - Fetching 90-day data for Solana (SOL)...
+2025-10-06 16:42:16,813 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/solana/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:42:16,816 - DEBUG - SOL: 54.04%
+2025-10-06 16:42:16,859 - DEBUG - Fetching 90-day data for Litecoin (LTC)...
+2025-10-06 16:42:16,993 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/litecoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:42:16,994 - DEBUG - Incremented Retry for (url='/api/v3/coins/litecoin/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:42:18,318 - DEBUG - Skipping USDC
+2025-10-06 16:42:18,318 - DEBUG - Fetching 90-day data for Dogecoin (DOGE)...
+2025-10-06 16:42:18,470 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/dogecoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:42:18,470 - DEBUG - Incremented Retry for (url='/api/v3/coins/dogecoin/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:43:16,471 - DEBUG - Retry: /api/v3/coins/dogecoin/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:43:16,794 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/dogecoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:43:16,799 - DEBUG - DOGE: 52.24%
+2025-10-06 16:43:16,995 - DEBUG - Retry: /api/v3/coins/litecoin/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:43:17,289 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/litecoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:43:17,290 - DEBUG - LTC: 36.85%
+2025-10-06 16:43:18,300 - DEBUG - Fetching 90-day data for Lido Staked Ether (STETH)...
+2025-10-06 16:43:18,598 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/staked-ether/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:43:18,599 - DEBUG - STETH: 75.09%
+2025-10-06 16:43:18,791 - DEBUG - Fetching 90-day data for LEO Token (LEO)...
+2025-10-06 16:43:18,930 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/leo-token/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:43:18,931 - DEBUG - Incremented Retry for (url='/api/v3/coins/leo-token/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:43:20,099 - DEBUG - Fetching 90-day data for TRON (TRX)...
+2025-10-06 16:43:20,237 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/tron/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:43:20,238 - DEBUG - Incremented Retry for (url='/api/v3/coins/tron/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:44:18,239 - DEBUG - Retry: /api/v3/coins/tron/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:44:18,369 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/tron/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:44:18,370 - DEBUG - Incremented Retry for (url='/api/v3/coins/tron/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=3, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:44:18,932 - DEBUG - Retry: /api/v3/coins/leo-token/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:44:19,257 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/leo-token/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:44:19,258 - DEBUG - LEO: 6.27%
+2025-10-06 16:44:19,372 - DEBUG - Retry: /api/v3/coins/tron/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:44:19,665 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/tron/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:44:19,680 - DEBUG - TRX: 19.35%
+2025-10-06 16:44:20,759 - DEBUG - Fetching 90-day data for Coinbase Wrapped BTC (CBBTC)...
+2025-10-06 16:44:21,061 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/coinbase-wrapped-btc/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:44:21,062 - DEBUG - CBBTC: 14.14%
+2025-10-06 16:44:21,180 - DEBUG - Fetching 90-day data for Cardano (ADA)...
+2025-10-06 16:44:21,528 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/cardano/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:44:21,534 - DEBUG - ADA: 45.15%
+2025-10-06 16:44:22,563 - DEBUG - Fetching 90-day data for Binance Bridged USDT (BNB Smart Chain) (BSC-USD)...
+2025-10-06 16:44:22,689 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/binance-bridged-usdt-bnb-smart-chain/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:44:22,689 - DEBUG - Incremented Retry for (url='/api/v3/coins/binance-bridged-usdt-bnb-smart-chain/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:44:23,034 - DEBUG - Fetching 90-day data for Wrapped stETH (WSTETH)...
+2025-10-06 16:44:23,157 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/wrapped-steth/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:44:23,158 - DEBUG - Incremented Retry for (url='/api/v3/coins/wrapped-steth/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:45:22,159 - DEBUG - Retry: /api/v3/coins/wrapped-steth/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:45:22,285 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/wrapped-steth/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:45:22,285 - DEBUG - Incremented Retry for (url='/api/v3/coins/wrapped-steth/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=3, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:45:22,690 - DEBUG - Retry: /api/v3/coins/binance-bridged-usdt-bnb-smart-chain/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:45:23,098 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/binance-bridged-usdt-bnb-smart-chain/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:45:23,101 - DEBUG - BSC-USD: 0.04%
+2025-10-06 16:45:23,287 - DEBUG - Retry: /api/v3/coins/wrapped-steth/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:45:23,597 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/wrapped-steth/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:45:23,600 - DEBUG - WSTETH: 76.02%
+2025-10-06 16:45:24,602 - DEBUG - Fetching 90-day data for USDS (USDS)...
+2025-10-06 16:45:24,973 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/usds/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:45:24,974 - DEBUG - USDS: -0.01%
+2025-10-06 16:45:25,101 - DEBUG - Fetching 90-day data for Wrapped Beacon ETH (WBETH)...
+2025-10-06 16:45:25,225 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/wrapped-beacon-eth/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:45:25,225 - DEBUG - Incremented Retry for (url='/api/v3/coins/wrapped-beacon-eth/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:45:26,475 - DEBUG - Fetching 90-day data for Mantle (MNT)...
+2025-10-06 16:45:26,612 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/mantle/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:45:26,613 - DEBUG - Incremented Retry for (url='/api/v3/coins/mantle/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:46:25,227 - DEBUG - Retry: /api/v3/coins/wrapped-beacon-eth/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:46:25,520 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/wrapped-beacon-eth/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:46:25,520 - DEBUG - WBETH: 75.95%
+2025-10-06 16:46:25,614 - DEBUG - Retry: /api/v3/coins/mantle/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:46:25,906 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/mantle/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:46:25,907 - DEBUG - MNT: 315.28%
+2025-10-06 16:46:27,022 - DEBUG - Fetching 90-day data for Wrapped Bitcoin (WBTC)...
+2025-10-06 16:46:27,324 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/wrapped-bitcoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:46:27,327 - DEBUG - WBTC: 14.29%
+2025-10-06 16:46:27,408 - DEBUG - Fetching 90-day data for Shiba Inu (SHIB)...
+2025-10-06 16:46:27,696 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/shiba-inu/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:46:27,698 - DEBUG - SHIB: 6.88%
+2025-10-06 16:46:28,828 - DEBUG - Fetching 90-day data for Chainlink (LINK)...
+2025-10-06 16:46:28,951 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/chainlink/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:46:28,951 - DEBUG - Incremented Retry for (url='/api/v3/coins/chainlink/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:46:29,198 - DEBUG - Fetching 90-day data for Cronos (CRO)...
+2025-10-06 16:46:29,324 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/crypto-com-chain/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:46:29,324 - DEBUG - Incremented Retry for (url='/api/v3/coins/crypto-com-chain/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:47:28,325 - DEBUG - Retry: /api/v3/coins/crypto-com-chain/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:47:28,463 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/crypto-com-chain/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:47:28,464 - DEBUG - Incremented Retry for (url='/api/v3/coins/crypto-com-chain/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=3, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:47:28,952 - DEBUG - Retry: /api/v3/coins/chainlink/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:47:29,249 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/chainlink/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:47:29,249 - DEBUG - LINK: 59.67%
+2025-10-06 16:47:29,464 - DEBUG - Retry: /api/v3/coins/crypto-com-chain/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:47:29,756 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/crypto-com-chain/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:47:29,757 - DEBUG - CRO: 116.23%
+2025-10-06 16:47:30,751 - DEBUG - Fetching 90-day data for Ethena USDe (USDE)...
+2025-10-06 16:47:31,074 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/ethena-usde/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:47:31,077 - DEBUG - USDE: -0.06%
+2025-10-06 16:47:31,258 - DEBUG - Fetching 90-day data for Toncoin (TON)...
+2025-10-06 16:47:31,550 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/the-open-network/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:47:31,559 - DEBUG - TON: 1.1%
+2025-10-06 16:47:32,578 - DEBUG - Fetching 90-day data for Hyperliquid (HYPE)...
+2025-10-06 16:47:32,704 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/hyperliquid/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:47:32,705 - DEBUG - Incremented Retry for (url='/api/v3/coins/hyperliquid/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:47:33,060 - DEBUG - Fetching 90-day data for Polkadot (DOT)...
+2025-10-06 16:47:33,184 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/polkadot/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:47:33,184 - DEBUG - Incremented Retry for (url='/api/v3/coins/polkadot/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:48:32,186 - DEBUG - Retry: /api/v3/coins/polkadot/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:48:32,308 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/polkadot/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:48:32,308 - DEBUG - Incremented Retry for (url='/api/v3/coins/polkadot/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=3, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:48:32,706 - DEBUG - Retry: /api/v3/coins/hyperliquid/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:48:32,996 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/hyperliquid/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:48:32,999 - DEBUG - HYPE: 25.21%
+2025-10-06 16:48:33,310 - DEBUG - Retry: /api/v3/coins/polkadot/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:48:33,588 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/polkadot/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:48:33,588 - DEBUG - DOT: 23.33%
+2025-10-06 16:48:34,500 - DEBUG - Fetching 90-day data for Sui (SUI)...
+2025-10-06 16:48:34,793 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/sui/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:48:34,805 - DEBUG - SUI: 25.14%
+2025-10-06 16:48:35,089 - DEBUG - Fetching 90-day data for USDT0 (USDT0)...
+2025-10-06 16:48:35,493 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/usdt0/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:48:35,494 - DEBUG - USDT0: -0.02%
+2025-10-06 16:48:36,307 - DEBUG - Fetching 90-day data for Stellar (XLM)...
+2025-10-06 16:48:36,779 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/stellar/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:48:36,779 - DEBUG - Incremented Retry for (url='/api/v3/coins/stellar/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:48:36,994 - DEBUG - Fetching 90-day data for WhiteBIT Coin (WBT)...
+2025-10-06 16:48:37,117 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/whitebit/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:48:37,118 - DEBUG - Incremented Retry for (url='/api/v3/coins/whitebit/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:49:36,119 - DEBUG - Retry: /api/v3/coins/whitebit/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:49:36,522 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/whitebit/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:49:36,535 - DEBUG - WBT: -0.66%
+2025-10-06 16:49:36,780 - DEBUG - Retry: /api/v3/coins/stellar/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:49:37,072 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/stellar/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:49:37,073 - DEBUG - XLM: 56.37%
+2025-10-06 16:49:38,036 - DEBUG - Fetching 90-day data for Monero (XMR)...
+2025-10-06 16:49:38,327 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/monero/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:49:38,331 - DEBUG - XMR: 2.73%
+2025-10-06 16:49:38,574 - DEBUG - Fetching 90-day data for Avalanche (AVAX)...
+2025-10-06 16:49:38,869 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/avalanche-2/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:49:38,870 - DEBUG - AVAX: 66.55%
+2025-10-06 16:49:39,832 - DEBUG - Fetching 90-day data for Ethena Staked USDe (SUSDE)...
+2025-10-06 16:49:39,958 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/ethena-staked-usde/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:49:39,958 - DEBUG - Incremented Retry for (url='/api/v3/coins/ethena-staked-usde/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:49:40,371 - DEBUG - Fetching 90-day data for Figure Heloc (FIGR_HELOC)...
+2025-10-06 16:49:40,498 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/figure-heloc/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:49:40,498 - DEBUG - Incremented Retry for (url='/api/v3/coins/figure-heloc/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:50:39,499 - DEBUG - Retry: /api/v3/coins/figure-heloc/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:50:39,798 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/figure-heloc/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:50:39,799 - DEBUG - FIGR_HELOC: -2.09%
+2025-10-06 16:50:39,960 - DEBUG - Retry: /api/v3/coins/ethena-staked-usde/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:50:40,257 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/ethena-staked-usde/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:50:40,257 - DEBUG - SUSDE: 1.66%
+2025-10-06 16:50:41,300 - DEBUG - Fetching 90-day data for Wrapped eETH (WEETH)...
+2025-10-06 16:50:41,602 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/wrapped-eeth/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:50:41,603 - DEBUG - WEETH: 76.07%
+2025-10-06 16:50:41,759 - DEBUG - Fetching 90-day data for World Liberty Financial (WLFI)...
+2025-10-06 16:50:42,046 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/world-liberty-financial/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:50:42,046 - DEBUG - WLFI: -14.86%
+2025-10-06 16:50:43,104 - DEBUG - Fetching 90-day data for Bitcoin Cash (BCH)...
+2025-10-06 16:50:43,228 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/bitcoin-cash/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:50:43,228 - DEBUG - Incremented Retry for (url='/api/v3/coins/bitcoin-cash/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:50:43,547 - DEBUG - Fetching 90-day data for Uniswap (UNI)...
+2025-10-06 16:50:43,668 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/uniswap/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:50:43,669 - DEBUG - Incremented Retry for (url='/api/v3/coins/uniswap/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:51:43,229 - DEBUG - Retry: /api/v3/coins/bitcoin-cash/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:51:43,528 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/bitcoin-cash/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:51:43,528 - DEBUG - BCH: 19.66%
+2025-10-06 16:51:43,670 - DEBUG - Retry: /api/v3/coins/uniswap/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:51:43,965 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/uniswap/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:51:43,966 - DEBUG - UNI: 8.29%
+2025-10-06 16:51:45,029 - DEBUG - Fetching 90-day data for WETH (WETH)...
+2025-10-06 16:51:45,315 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/weth/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:51:45,317 - DEBUG - WETH: 75.24%
+2025-10-06 16:51:45,467 - DEBUG - Fetching 90-day data for OKB (OKB)...
+2025-10-06 16:51:45,764 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/okb/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:51:45,765 - DEBUG - OKB: 372.64%
+2025-10-06 16:51:46,818 - DEBUG - Fetching 90-day data for Hedera (HBAR)...
+2025-10-06 16:51:47,155 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/hedera-hashgraph/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:51:47,156 - DEBUG - HBAR: 39.42%
+2025-10-06 16:51:47,266 - DEBUG - Skipping DAI
+2025-10-06 16:51:47,266 - DEBUG - Fetching 90-day data for Aave (AAVE)...
+2025-10-06 16:51:47,389 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/aave/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:51:47,389 - DEBUG - Incremented Retry for (url='/api/v3/coins/aave/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:51:48,656 - DEBUG - Fetching 90-day data for Litecoin (LTC)...
+2025-10-06 16:51:48,779 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/litecoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:51:48,780 - DEBUG - Incremented Retry for (url='/api/v3/coins/litecoin/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:52:47,390 - DEBUG - Retry: /api/v3/coins/aave/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:52:47,679 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/aave/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:52:47,680 - DEBUG - AAVE: 0.24%
+2025-10-06 16:52:47,780 - DEBUG - Retry: /api/v3/coins/litecoin/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:52:48,071 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/litecoin/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:52:48,073 - DEBUG - LTC: 36.63%
+2025-10-06 16:52:49,181 - DEBUG - Fetching 90-day data for Pepe (PEPE)...
+2025-10-06 16:52:49,481 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/pepe/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:52:49,482 - DEBUG - PEPE: -1.83%
+2025-10-06 16:52:49,573 - DEBUG - Fetching 90-day data for LEO Token (LEO)...
+2025-10-06 16:52:49,864 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/leo-token/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:52:49,865 - DEBUG - LEO: 6.12%
+2025-10-06 16:52:50,983 - DEBUG - Fetching 90-day data for Ethena (ENA)...
+2025-10-06 16:52:51,267 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/ethena/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:52:51,268 - DEBUG - ENA: 119.95%
+2025-10-06 16:52:51,366 - DEBUG - Fetching 90-day data for Coinbase Wrapped BTC (CBBTC)...
+2025-10-06 16:52:51,489 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/coinbase-wrapped-btc/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:52:51,490 - DEBUG - Incremented Retry for (url='/api/v3/coins/coinbase-wrapped-btc/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:52:52,769 - DEBUG - Fetching 90-day data for Bitget Token (BGB)...
+2025-10-06 16:52:52,896 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/bitget-token/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:52:52,896 - DEBUG - Incremented Retry for (url='/api/v3/coins/bitget-token/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:53:51,491 - DEBUG - Retry: /api/v3/coins/coinbase-wrapped-btc/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:53:51,824 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/coinbase-wrapped-btc/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:53:51,824 - DEBUG - CBBTC: 14.25%
+2025-10-06 16:53:51,898 - DEBUG - Retry: /api/v3/coins/bitget-token/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:53:52,194 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/bitget-token/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:53:52,195 - DEBUG - BGB: 29.64%
+2025-10-06 16:53:53,326 - DEBUG - Fetching 90-day data for Binance Bridged USDT (BNB Smart Chain) (BSC-USD)...
+2025-10-06 16:53:53,635 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/binance-bridged-usdt-bnb-smart-chain/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:53:53,639 - DEBUG - BSC-USD: 0.05%
+2025-10-06 16:53:53,696 - DEBUG - Fetching 90-day data for NEAR Protocol (NEAR)...
+2025-10-06 16:53:53,992 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/near/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:53:53,993 - DEBUG - NEAR: 34.05%
+2025-10-06 16:53:55,140 - DEBUG - Fetching 90-day data for USDS (USDS)...
+2025-10-06 16:53:55,494 - DEBUG - Fetching 90-day data for Aptos (APT)...
+2025-10-06 16:53:55,495 - DEBUG - Resetting dropped connection: api.coingecko.com
+2025-10-06 16:53:55,625 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/usds/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:53:55,626 - DEBUG - USDS: -0.02%
+2025-10-06 16:53:56,176 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/aptos/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:53:56,176 - DEBUG - Incremented Retry for (url='/api/v3/coins/aptos/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:53:57,127 - DEBUG - Fetching 90-day data for Mantle (MNT)...
+2025-10-06 16:53:57,250 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/mantle/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:53:57,251 - DEBUG - Incremented Retry for (url='/api/v3/coins/mantle/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:54:56,177 - DEBUG - Retry: /api/v3/coins/aptos/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:54:56,253 - DEBUG - Retry: /api/v3/coins/mantle/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:54:56,476 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/aptos/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:54:56,478 - DEBUG - APT: 18.93%
+2025-10-06 16:54:56,537 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/mantle/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:54:56,537 - DEBUG - MNT: 318.01%
+2025-10-06 16:54:57,979 - DEBUG - Fetching 90-day data for Aster (ASTER)...
+2025-10-06 16:54:58,038 - DEBUG - Fetching 90-day data for Shiba Inu (SHIB)...
+2025-10-06 16:54:58,294 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/aster-2/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:54:58,297 - DEBUG - ASTER: 149.54%
+2025-10-06 16:54:58,402 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/shiba-inu/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:54:58,863 - DEBUG - SHIB: 6.98%
+2025-10-06 16:54:59,798 - INFO - Collected 46 valid coins
+2025-10-06 16:54:59,799 - INFO - Cached new data
+2025-10-06 16:54:59,800 - INFO - 127.0.0.1 - - [06/Oct/2025 16:54:59] "GET /api/top-performers HTTP/1.1" 200 -
+2025-10-06 16:55:00,364 - DEBUG - Fetching 90-day data for Cronos (CRO)...
+2025-10-06 16:55:00,725 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/crypto-com-chain/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:55:00,729 - DEBUG - CRO: 116.8%
+2025-10-06 16:55:02,231 - DEBUG - Fetching 90-day data for Toncoin (TON)...
+2025-10-06 16:55:02,519 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/the-open-network/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:55:02,520 - DEBUG - TON: 0.98%
+2025-10-06 16:55:04,021 - DEBUG - Fetching 90-day data for Polkadot (DOT)...
+2025-10-06 16:55:04,144 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/polkadot/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:55:04,145 - DEBUG - Incremented Retry for (url='/api/v3/coins/polkadot/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:56:04,145 - DEBUG - Retry: /api/v3/coins/polkadot/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:56:04,609 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/polkadot/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:56:05,070 - DEBUG - DOT: 23.4%
+2025-10-06 16:56:06,571 - DEBUG - Fetching 90-day data for USDT0 (USDT0)...
+2025-10-06 16:56:06,859 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/usdt0/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:56:06,865 - DEBUG - USDT0: -0.02%
+2025-10-06 16:56:08,365 - DEBUG - Fetching 90-day data for WhiteBIT Coin (WBT)...
+2025-10-06 16:56:08,488 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/whitebit/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:56:08,489 - DEBUG - Incremented Retry for (url='/api/v3/coins/whitebit/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:57:08,490 - DEBUG - Retry: /api/v3/coins/whitebit/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:57:08,777 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/whitebit/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:57:08,778 - DEBUG - WBT: -0.64%
+2025-10-06 16:57:10,280 - DEBUG - Fetching 90-day data for Monero (XMR)...
+2025-10-06 16:57:10,585 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/monero/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:57:10,587 - DEBUG - XMR: 3.09%
+2025-10-06 16:57:12,088 - DEBUG - Fetching 90-day data for Ethena Staked USDe (SUSDE)...
+2025-10-06 16:57:12,379 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/ethena-staked-usde/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:57:12,382 - DEBUG - SUSDE: 1.63%
+2025-10-06 16:57:13,883 - DEBUG - Fetching 90-day data for World Liberty Financial (WLFI)...
+2025-10-06 16:57:14,168 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/world-liberty-financial/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:57:14,168 - DEBUG - WLFI: -14.78%
+2025-10-06 16:57:15,670 - DEBUG - Fetching 90-day data for Uniswap (UNI)...
+2025-10-06 16:57:15,792 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/uniswap/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:57:15,792 - DEBUG - Incremented Retry for (url='/api/v3/coins/uniswap/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:58:15,792 - DEBUG - Retry: /api/v3/coins/uniswap/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:58:16,339 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/uniswap/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:58:16,341 - DEBUG - UNI: 8.31%
+2025-10-06 16:58:17,842 - DEBUG - Fetching 90-day data for OKB (OKB)...
+2025-10-06 16:58:18,151 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/okb/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:58:18,152 - DEBUG - OKB: 372.4%
+2025-10-06 16:58:19,654 - DEBUG - Skipping DAI
+2025-10-06 16:58:19,654 - DEBUG - Fetching 90-day data for Aave (AAVE)...
+2025-10-06 16:58:19,945 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/aave/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:58:20,537 - DEBUG - AAVE: 0.22%
+2025-10-06 16:58:22,038 - DEBUG - Fetching 90-day data for Pepe (PEPE)...
+2025-10-06 16:58:22,618 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/pepe/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:58:22,618 - DEBUG - Incremented Retry for (url='/api/v3/coins/pepe/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 16:59:22,620 - DEBUG - Retry: /api/v3/coins/pepe/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 16:59:22,928 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/pepe/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:59:22,929 - DEBUG - PEPE: -1.88%
+2025-10-06 16:59:24,430 - DEBUG - Fetching 90-day data for Ethena (ENA)...
+2025-10-06 16:59:24,698 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/ethena/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:59:24,715 - DEBUG - ENA: 119.75%
+2025-10-06 16:59:26,217 - DEBUG - Fetching 90-day data for Bitget Token (BGB)...
+2025-10-06 16:59:26,633 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/bitget-token/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:59:26,634 - DEBUG - BGB: 29.6%
+2025-10-06 16:59:28,136 - DEBUG - Fetching 90-day data for NEAR Protocol (NEAR)...
+2025-10-06 16:59:28,502 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/near/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 16:59:28,504 - DEBUG - NEAR: 34.1%
+2025-10-06 16:59:30,005 - DEBUG - Fetching 90-day data for Aptos (APT)...
+2025-10-06 16:59:30,126 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/aptos/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 429 187
+2025-10-06 16:59:30,127 - DEBUG - Incremented Retry for (url='/api/v3/coins/aptos/market_chart?interval=daily&vs_currency=usd&days=90'): Retry(total=4, connect=None, read=None, redirect=None, status=None)
+2025-10-06 17:00:30,128 - DEBUG - Retry: /api/v3/coins/aptos/market_chart?interval=daily&vs_currency=usd&days=90
+2025-10-06 17:00:30,466 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/aptos/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 17:00:30,483 - DEBUG - APT: 19.03%
+2025-10-06 17:00:31,984 - DEBUG - Fetching 90-day data for Aster (ASTER)...
+2025-10-06 17:00:32,270 - DEBUG - https://api.coingecko.com:443 "GET /api/v3/coins/aster-2/market_chart?interval=daily&vs_currency=usd&days=90 HTTP/1.1" 200 None
+2025-10-06 17:00:32,271 - DEBUG - ASTER: 145.61%
+2025-10-06 17:00:33,772 - INFO - Collected 46 valid coins
+2025-10-06 17:00:33,773 - INFO - Cached new data
+2025-10-06 17:00:33,774 - INFO - 127.0.0.1 - - [06/Oct/2025 17:00:33] "GET /api/top-performers HTTP/1.1" 200 -
+2025-10-06 17:18:35,693 - INFO -  * Detected change in 'D:\\Altcoin-Season-Index\\app.py', reloading
